@@ -71,7 +71,7 @@ openssl version
 > [!NOTA]
 > A saída deve ser algo como “OpenSSL 1.1.1a 20 Nov 2018“
 
-###CONFIGURAÇÔES
+### CONFIGURAÇÔES
 Movendo os arquivos necessários
 ```
 cd /tmp/
@@ -85,9 +85,9 @@ mv downdetector.py /usr/lib/zabbix/externalscripts
 chown zabbix. /usr/lib/zabbix/externalscripts/downdetector*
 chmod a+x /usr/lib/zabbix/externalscripts/downdetector*.py
 ```
-Os comandos anteriores foram destinados a mover os arquivos de script para o diretório do Zabbix. Agora é o momento de configurar o componente responsável por consultar diretamente o site do Downdetector. Para prosseguir, siga as instruções abaixo:
+Os passos anteriores tinham como objetivo transferir os arquivos de script obtidos no repositório do GitHub do Remontti, criador do script de integração, para o diretório do Zabbix. Agora, é hora de configurar o componente encarregado de realizar consultas diretamente ao site do Downdetector. Para continuar, siga as orientações abaixo:
 ```
-vim /usr/lib/zabbix/externalscripts/downdetectorlist.list
+nano /usr/lib/zabbix/externalscripts/downdetectorlist.list
 ```
 Agora, você deve editar as linhas relacionadas aos serviços que deseja monitorar. É necessário modificar somente o primeiro número, atribuindo o valor 0 para não realizar consulta e 1 para efetuar a consulta. Para fins de teste, vou utilizar os seguintes serviços: Algar, Sicoob, Whatsapp e Gmail.
 
@@ -96,7 +96,17 @@ O resultado ficará semelhante aos exemplos abaixo:
 
 ![Lista](https://github.com/Cleidijane/Integrando-o-zabbix-com-Downdetector/blob/main/imagens/list.png)
 
-##Template
+## TEMPLATE
+Após concluir a edição necessária, é hora de importar o template para a integração no Zabbix.
+
+Caso ainda não tenha baixado uma cópia do GitHub de Remontti para o seu computador, você pode fazer o download aqui.
+
+Após baixar o arquivo, descompacte o conteúdo do arquivo .zip. Em seguida, faça login na versão web do Zabbix como um usuário com privilégios de administrador. Navegue até a seção: Configuração > Templates > Importar. A partir daí, selecione o arquivo "zbx_export_templates.xml" para iniciar o processo de importação.
+
+> [!OBSERVAÇÃO]
+> Em algumas versões do Zabbix você precisa criar um Grupo de Hosts com o nome Templates RR para que seja possível importar o template
+
+![Lista](https://github.com/Cleidijane/Integrando-o-zabbix-com-Downdetector/blob/main/imagens/import.png)
 
 
 
