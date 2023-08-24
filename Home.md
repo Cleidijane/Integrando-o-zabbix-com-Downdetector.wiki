@@ -96,5 +96,7 @@ O resultado ficará semelhante aos exemplos abaixo:
 
 ![Lista](https://github.com/Cleidijane/Integrando-o-zabbix-com-Downdetector/blob/main/imagens/list.png)
 
+##Template
+
 
 
