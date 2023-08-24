@@ -99,7 +99,7 @@ O resultado ficará semelhante aos exemplos abaixo:
 ## TEMPLATE
 Após concluir a edição necessária, é hora de importar o template para a integração no Zabbix.
 
-Caso ainda não tenha baixado uma cópia do GitHub de Remontti para o seu computador, você pode fazer o download aqui.
+Caso ainda não tenha baixado uma cópia do GitHub de Remontti para o seu computador, você pode fazer o download [aqui](https://github.com/remontti/downdetector_zbx_grafana/).
 
 Após baixar o arquivo, descompacte o conteúdo do arquivo .zip. Em seguida, faça login na versão web do Zabbix como um usuário com privilégios de administrador. Navegue até a seção: Configuração > Templates > Importar. A partir daí, selecione o arquivo "zbx_export_templates.xml" para iniciar o processo de importação.
 
