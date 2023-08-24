@@ -147,6 +147,10 @@ Acesse a interface web do Zabbix como super-administrador.
 Navegue até Configuração > Hosts > Criar host.
 Crie o host seguindo as especificações abaixo, ou faça as modificações necessárias, exceto na interface.
 
+![Hosts](https://github.com/Cleidijane/Integrando-o-zabbix-com-Downdetector/blob/main/imagens/hosts.PNG)
 
+A partir deste ponto, o Zabbix iniciará o monitoramento utilizando o script previamente configurado.
+
+Consequentemente, o sistema começará a exibir os dados coletados no Zabbix. Você pode verificar isso navegando até o menu Monitoramento > Dados Recentes e aplicando um filtro para o Host "Downdetector". Nesse momento, você começará a visualizar informações semelhantes ao exemplo abaixo:
 
 
