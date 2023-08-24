@@ -86,7 +86,7 @@ mv downdetector.py /usr/lib/zabbix/externalscripts
 chown zabbix. /usr/lib/zabbix/externalscripts/downdetector*
 chmod a+x /usr/lib/zabbix/externalscripts/downdetector*.py
 ```
-Os passos anteriores tinham como objetivo transferir os arquivos de script obtidos no repositório do GitHub do Remontti, criador do script de integração, para o diretório do Zabbix. Agora, é hora de configurar o componente encarregado de realizar consultas diretamente ao site do Downdetector. Para continuar, siga as orientações abaixo:
+Os passos anteriores tinham como objetivo transferir os arquivos de script obtidos no repositório do GitHub do [Remontti](https://github.com/remontti/downdetector_zbx_grafana/), criador do script de integração, para o diretório do Zabbix. Agora, é hora de configurar o componente encarregado de realizar consultas diretamente ao site do Downdetector. Para continuar, siga as orientações abaixo:
 ```
 nano /usr/lib/zabbix/externalscripts/downdetectorlist.list
 ```
