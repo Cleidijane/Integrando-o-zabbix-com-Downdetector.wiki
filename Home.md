@@ -10,12 +10,13 @@ OpenSSL 1.1.1
 ```
 A maioria dos sistemas Linux pode satisfazer as dependências necessárias com os comandos abaixo:
 
-```python
+```
 apt install python3-pip
 pip3 install bs4
 pip3 install requests
 pip3 install cloudscraper
 ```
+
 > [!NOTA]
 > Pode ser necessário adicionar a palavra “sudo” antes de cada comando dependendo do seu sistema operacional.
 
@@ -103,12 +104,12 @@ Caso ainda não tenha baixado uma cópia do GitHub de Remontti para o seu comput
 
 Após baixar o arquivo, descompacte o conteúdo do arquivo .zip. Em seguida, faça login na versão web do Zabbix como um usuário com privilégios de administrador. Navegue até a seção: Configuração > Templates > Importar. A partir daí, selecione o arquivo "zbx_export_templates.xml" para iniciar o processo de importação.
 
-> [!OBSERVAÇÃO]
+> [!NOTA]
 > Em algumas versões do Zabbix você precisa criar um Grupo de Hosts com o nome Templates RR para que seja possível importar o template
 
 ![Lista](https://github.com/Cleidijane/Integrando-o-zabbix-com-Downdetector/blob/main/imagens/import.PNG)
 
-> [!OBSERVAÇÃO]
+> [!IMPORTANTE]
 > Esse script só funciona na versão 4.4 ou posterior do Zabbix.
 
 Após a importação o nome do template será: RR DownDetector Discovery
@@ -136,7 +137,7 @@ Quando os valores sempre retornam como 0 em todas as aplicações, isso pode ser
 No entanto, o CORS pode ocasionalmente interferir com as tentativas de acessar recursos de diferentes domínios, como pode estar acontecendo no seu caso com o Downdetector. Para resolver isso, é possível acessar o arquivo "downdetector.py" e substituir o prefixo "HTTPS" na URL do site "https://downdetector.com.br/fora-do-ar/" por "HTTP". Isso pode permitir que a requisição seja bem-sucedida ao contornar restrições CORS.
 ```
 cd /usr/lib/zabbix/externalscripts/
-vim downdetector.py
+nano downdetector.py
 ```
 Lembre-se de que, embora essa solução possa contornar temporariamente o problema, ela pode não ser a abordagem mais segura em todos os cenários, pois o uso de "HTTP" em vez de "HTTPS" pode impactar a segurança e a integridade dos dados transmitidos entre o cliente e o servidor. É aconselhável usar essa solução com cautela e, se possível, entrar em contato com o suporte do Downdetector para obter orientações mais específicas sobre como resolver o problema de CORS.
 
@@ -153,4 +154,6 @@ A partir deste ponto, o Zabbix iniciará o monitoramento utilizando o script pre
 
 Consequentemente, o sistema começará a exibir os dados coletados no Zabbix. Você pode verificar isso navegando até o menu Monitoramento > Dados Recentes e aplicando um filtro para o Host "Downdetector". Nesse momento, você começará a visualizar informações semelhantes ao exemplo abaixo:
 
-![Dados](https://github.com/Cleidijane/Integrando-o-zabbix-com-Downdetector/blob/main/imagens/dados.png)
+![Dados](https://github.com/Cleidijane/Integrando-o-zabbix-com-Downdetector/blob/main/imagens/dados.jpg)
+
+Com a conclusão dos passos descritos, conseguimos integrar com sucesso o Zabbix ao Downdetector. Essa integração oferece aos Provedores de Serviço de Internet uma ferramenta valiosa para monitorar a estabilidade dos serviços. Ao combinar o poder de monitoramento do Zabbix com os insights do Downdetector, é possível agir rapidamente diante de possíveis interrupções, melhorando a qualidade dos serviços oferecidos. Em resumo, essa integração fornece uma abordagem eficaz para manter os serviços online e garantir a satisfação dos usuários.
