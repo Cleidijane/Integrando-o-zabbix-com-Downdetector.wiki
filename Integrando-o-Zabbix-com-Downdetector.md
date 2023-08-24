@@ -71,7 +71,7 @@ openssl version
 > [!NOTA]
 > A saída deve ser algo como “OpenSSL 1.1.1a 20 Nov 2018“
 
-### CONFIGURAÇÔES
+### CONFIGURAÇÕES
 Movendo os arquivos necessários
 ```
 cd /tmp/
