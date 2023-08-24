@@ -1,4 +1,3 @@
-# Integrando-o-zabbix-com-Downdetector
 ## PREPARANDO O AMBIENTE
 Antes de iniciar, é imprescindível ter os seguintes pacotes instalados no mesmo ambiente do Zabbix:
 ```
