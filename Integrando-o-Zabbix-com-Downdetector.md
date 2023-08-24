@@ -96,6 +96,36 @@ O resultado ficará semelhante aos exemplos abaixo:
 
 ![Lista](https://github.com/Cleidijane/Integrando-o-zabbix-com-Downdetector/blob/main/imagens/list.png)
 
+## VERIFICAÇÃO RÁPIDA
+Você pode realizar um teste para verificar se está funcionando corretamente usando o comando: ./downdetector.py {serviço}. Vamos fazer um teste de funcionamento utilizando o WhatsApp como exemplo.
+
+```
+cd /usr/lib/zabbix/externalscripts
+./downdetector.py whatsapp
+```
+O resultado esperado, sem erros, deve ser o seguinte:
+
+0, 1, 2 ou 3
+
+O significado de cada valor é:
+
+0: Não é possível verificar no momento.
+
+1: Serviço está operando normalmente.
+
+2: O serviço apresenta intermitências.
+
+3: Há alguma instabilidade no serviço.
+
+Quando os valores sempre retornam como 0 em todas as aplicações, isso pode ser devido à política de Compartilhamento de Recursos entre Origens (CORS, na sigla em inglês) no site do Downdetector. O CORS é uma medida de segurança implementada pelos navegadores da web para prevenir que scripts maliciosos possam realizar solicitações a partir de um domínio e acessar recursos em outro domínio, sem permissão. Isso ajuda a evitar ataques e protege a privacidade dos usuários.
+
+No entanto, o CORS pode ocasionalmente interferir com as tentativas de acessar recursos de diferentes domínios, como pode estar acontecendo no seu caso com o Downdetector. Para resolver isso, é possível acessar o arquivo "downdetector.py" e substituir o prefixo "HTTPS" na URL do site "https://downdetector.com.br/fora-do-ar/" por "HTTP". Isso pode permitir que a requisição seja bem-sucedida ao contornar restrições CORS.
+```
+cd /usr/lib/zabbix/externalscripts/
+nano downdetector.py
+```
+Lembre-se de que, embora essa solução possa contornar temporariamente o problema, ela pode não ser a abordagem mais segura em todos os cenários, pois o uso de "HTTP" em vez de "HTTPS" pode impactar a segurança e a integridade dos dados transmitidos entre o cliente e o servidor. É aconselhável usar essa solução com cautela e, se possível, entrar em contato com o suporte do Downdetector para obter orientações mais específicas sobre como resolver o problema de CORS.
+
 ## TEMPLATE
 Após concluir a edição necessária, é hora de importar o template para a integração no Zabbix.
 
@@ -112,33 +142,6 @@ Após baixar o arquivo, descompacte o conteúdo do arquivo .zip. Em seguida, fa�
 > Esse script só funciona na versão 4.4 ou posterior do Zabbix.
 
 Após a importação o nome do template será: RR DownDetector Discovery
-
-## VERIFICAÇÃO RÁPIDA
-Você pode realizar um teste para verificar se está funcionando corretamente usando o comando: ./downdetector.py {serviço}. Vamos fazer um teste de funcionamento utilizando o WhatsApp como exemplo.
-
-```
-cd /usr/lib/zabbix/externalscripts
-./downdetector.py whatsapp
-```
-O resultado esperado, sem erros, deve ser o seguinte:
-
-0, 1, 2 ou 3
-
-O significado de cada valor é:
-
-0: Não é possível verificar no momento.
-1: Serviço está operando normalmente.
-2: O serviço apresenta intermitências.
-3: Há alguma instabilidade no serviço.
-
-Quando os valores sempre retornam como 0 em todas as aplicações, isso pode ser devido à política de Compartilhamento de Recursos entre Origens (CORS, na sigla em inglês) no site do Downdetector. O CORS é uma medida de segurança implementada pelos navegadores da web para prevenir que scripts maliciosos possam realizar solicitações a partir de um domínio e acessar recursos em outro domínio, sem permissão. Isso ajuda a evitar ataques e protege a privacidade dos usuários.
-
-No entanto, o CORS pode ocasionalmente interferir com as tentativas de acessar recursos de diferentes domínios, como pode estar acontecendo no seu caso com o Downdetector. Para resolver isso, é possível acessar o arquivo "downdetector.py" e substituir o prefixo "HTTPS" na URL do site "https://downdetector.com.br/fora-do-ar/" por "HTTP". Isso pode permitir que a requisição seja bem-sucedida ao contornar restrições CORS.
-```
-cd /usr/lib/zabbix/externalscripts/
-nano downdetector.py
-```
-Lembre-se de que, embora essa solução possa contornar temporariamente o problema, ela pode não ser a abordagem mais segura em todos os cenários, pois o uso de "HTTP" em vez de "HTTPS" pode impactar a segurança e a integridade dos dados transmitidos entre o cliente e o servidor. É aconselhável usar essa solução com cautela e, se possível, entrar em contato com o suporte do Downdetector para obter orientações mais específicas sobre como resolver o problema de CORS.
 
 ## CADASTRANDO O HOST
 Completada a sequência de procedimentos mencionados anteriormente e tendo obtido sucesso no teste, estamos prontos para configurar o host dentro do Zabbix. Siga os passos abaixo:
